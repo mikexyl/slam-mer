@@ -400,12 +400,10 @@ void Slam::__get_image_visualization_data(
   }
 
 #ifdef DEBUG
-  if (localization->is_lost()) {
-    outputData_._allFeatures = localization->get_all_frame_keypoints();
-  } else {
-    outputData_._allFeatures = localization->get_all_frame_keypoints();
-    outputData_._inliers = localization->get_inlier_keypoints();
-  }
+  outputData_._allFeatures = localization->get_all_frame_keypoints();
+  outputData_._prePnPMatches = localization->get_pre_pnp_matched_keypoints();
+  outputData_._pnpRejectedMatches = localization->get_pnp_rejected_keypoints();
+  outputData_._inliers = localization->get_inlier_keypoints();
   outputData_._grayscaleImage = data_->get_grayscale_image().clone();
   outputData_._fps = floor(__localizationFps);
   const auto

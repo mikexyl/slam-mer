@@ -4,7 +4,7 @@
 
 [submodule "thirdparty/gtsam"]
 	path = thirdparty/gtsam
-	url = https://github.com/borglab/gtsam.git
+	url = https://github.com/mikexyl/gtsam.git
 [submodule "thirdparty/PoseLib"]
 	path = thirdparty/PoseLib
 	url = https://github.com/PoseLib/PoseLib
@@ -13,7 +13,7 @@
 	url = https://github.com/facebookresearch/faiss.git
 [submodule "thirdparty/visual_place_localization"]
 	path = thirdparty/visual_place_localization
-	url = https://github.com/slam-mer/visual_place_localization.git
+	url = https://github.com/mikexyl/visual_place_localization.git
 [submodule "thirdparty/depth_inference"]
 	path = thirdparty/depth_inference
-	url = https://github.com/slam-mer/depth_inference.git
+	url = https://github.com/mikexyl/depth_inference.git

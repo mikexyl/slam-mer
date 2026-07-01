@@ -110,6 +110,10 @@ bool __initialized = false;
 
 /// List of inliers
 point2d_t::vector __inliers;
+/// List of descriptor matches before PnP filtering
+point2d_t::vector __prePnPMatches;
+/// List of descriptor matches rejected by PnP
+point2d_t::vector __pnpRejectedMatches;
 /// List of all features
 point2d_t::vector __allFeatures;
 /// Controls one-time static plot style setup.
@@ -180,6 +184,26 @@ void __log_plots() {
     __recording->log("image/debug/all_features", Clear::FLAT);
   }
 
+  if (!__prePnPMatches.empty()) {
+    __recording->log(
+        "image/debug/pre_pnp_matches",
+        Points2D(___to_rerun_positions(__prePnPMatches))
+            .with_colors(rerun::Color(0, 180, 255))
+            .with_radii(Radius::ui_points(3.0F)));
+  } else {
+    __recording->log("image/debug/pre_pnp_matches", Clear::FLAT);
+  }
+
+  if (!__pnpRejectedMatches.empty()) {
+    __recording->log(
+        "image/debug/pnp_rejected",
+        Points2D(___to_rerun_positions(__pnpRejectedMatches))
+            .with_colors(rerun::Color(255, 140, 0))
+            .with_radii(Radius::ui_points(3.0F)));
+  } else {
+    __recording->log("image/debug/pnp_rejected", Clear::FLAT);
+  }
+
   if (!__inliers.empty()) {
     const auto color = sharedSettings->interface_image_tracking_color();
     __recording->log(
@@ -196,7 +220,9 @@ void __log_plots() {
       Scalars(
           std::vector<rerun::components::Scalar>{
               static_cast<double>(__allFeatures.size()),
-              static_cast<double>(__inliers.size())}));
+              static_cast<double>(__prePnPMatches.size()),
+              static_cast<double>(__inliers.size()),
+              static_cast<double>(__pnpRejectedMatches.size())}));
   __recording->log(
       "plots_fps/fps",
       Scalars(
@@ -274,6 +300,8 @@ void log_debug_image(const utils::ImageDebugData& data) {
 #ifdef DEBUG
   __debugImage = data._grayscaleImage;
   __inliers = data._inliers;
+  __prePnPMatches = data._prePnPMatches;
+  __pnpRejectedMatches = data._pnpRejectedMatches;
   __allFeatures = data._allFeatures;
   __fps = data._fps;
   __numMappoints = data._numMappoints;

@@ -388,6 +388,16 @@ public:
   [[nodiscard("Use returned inlier points to evaluate localization quality")]]
   point2d_t::vector get_inlier_keypoints();
 
+  /// @brief Retrieves descriptor-matched keypoints before PnP filtering.
+  /// @return Current-frame keypoints matched to map descriptors.
+  [[nodiscard("Use returned matches to inspect pre-PnP tracking quality")]]
+  point2d_t::vector get_pre_pnp_matched_keypoints();
+
+  /// @brief Retrieves descriptor-matched keypoints rejected by PnP.
+  /// @return Current-frame matched keypoints classified as PnP outliers.
+  [[nodiscard("Use returned outliers to inspect geometric rejection")]]
+  point2d_t::vector get_pnp_rejected_keypoints();
+
 private:
   /// @brief Constructor for the Localization object.
   /// @param map_ SLAM system map.

@@ -4,7 +4,7 @@
 
 [tools]
 clang-format = "21.1.8"
-cmake = "3.26"
+cmake = "3.26.6"
 python = "3.12.12"
 uv = "latest"
 
@@ -20,8 +20,8 @@ _.path = ["/usr/local/cuda-12.8/bin"]
 LD_LIBRARY_PATH = "/usr/local/cuda-12.8/lib64:{{env.LD_LIBRARY_PATH|default(value='')}}"
 CUDA_HOME = "/usr/local/cuda-12.8"
 CUDA_VERSION="12.8"
-CUDA_ARCH = 86
-TORCH_CUDA_ARCH_LIST = "8.6"
+CUDA_ARCH = 89
+TORCH_CUDA_ARCH_LIST = "8.9"
 ASAN_OPTIONS = "protect_shadow_gap=0"
 RERUN_VERSION = "0.25.1"
 

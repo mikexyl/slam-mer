@@ -43,8 +43,12 @@ size_t __totalKeyframesCreated = 0;
 
 /// All keypoints detected in the current frame
 point2d_t::vector __allDetectedImagePoints;
+/// Descriptor-matched keypoints before PnP filtering
+point2d_t::vector __prePnPMatchedKeypoints;
 /// Inliers from pose estimation
 point2d_t::vector __poseInlierKeypoints;
+/// Descriptor-matched keypoints rejected by PnP
+point2d_t::vector __pnpRejectedKeypoints;
 
 /// Flag to set the use of frame images for depth inference. If false,
 /// images from keyframes in the buffer are used instead
@@ -1147,6 +1151,24 @@ point2d_t::vector Localization<TransformationType>::get_inlier_keypoints() {
 }
 
 // ---------------------------------------------------------------------------
+// Get pre-PnP descriptor matches from latest frame
+// ---------------------------------------------------------------------------
+template <typename TransformationType>
+point2d_t::vector
+Localization<TransformationType>::get_pre_pnp_matched_keypoints() {
+  return __prePnPMatchedKeypoints;
+}
+
+// ---------------------------------------------------------------------------
+// Get PnP-rejected descriptor matches from latest frame
+// ---------------------------------------------------------------------------
+template <typename TransformationType>
+point2d_t::vector
+Localization<TransformationType>::get_pnp_rejected_keypoints() {
+  return __pnpRejectedKeypoints;
+}
+
+// ---------------------------------------------------------------------------
 // Run localization for incoming sensor data
 // ---------------------------------------------------------------------------
 template <typename TransformationType>
@@ -1192,6 +1214,10 @@ void Localization<TransformationType>::run(
   // 5 - Save all detected image points for external use (visualization etc)
 
   ___sanity_tracking_status();
+
+  __prePnPMatchedKeypoints.clear();
+  __poseInlierKeypoints.clear();
+  __pnpRejectedKeypoints.clear();
 
   // 1 ------------------------------------------------------------------------
   output_t<Frame::shared_ptr> frame = __create_frame(data_);
@@ -1616,6 +1642,20 @@ bool Localization<TransformationType>::__pose_estimation(
       matches_,  // output variable
       knownFocalLength,
       log::TRACKING);
+
+  size_t inlierIndex = 0;
+  for (const match_t<index_t>& match : matches_) {
+    const point3d_t point(worldPoints[(size_t)match.second_element()]);
+    if (point.is_unset()) continue;
+
+    const point2d_t& pixel = points2d[(size_t)match.first_element()];
+    __prePnPMatchedKeypoints.push_back(pixel);
+
+    if (inlierIndex < inliers_.size() && !inliers_[inlierIndex]) {
+      __pnpRejectedKeypoints.push_back(pixel);
+    }
+    inlierIndex++;
+  }
 
   // Check pose variation limits
   if (checkPoseLimits_) {

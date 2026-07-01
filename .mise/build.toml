@@ -20,6 +20,8 @@ run = [
         -DCMAKE_BUILD_TYPE=\"Debug\" \
         -DBUILD_SHARED=ON \
         -DBUILD_TESTS=OFF \
+        -DDEPTH_INFERENCE_INSTALL_ASSETS=OFF \
+        -DDEPTH_INFERENCE_INSTALL_RUNTIME_ASSETS_DIR=${PWD}/assets \
         -DCMAKE_INSTALL_PREFIX=${PWD}/build/install \
         -DCMAKE_BUILD_WITH_INSTALL_RPATH=ON \
         -GNinja
@@ -44,6 +46,8 @@ run = [
     -DBUILD_TESTS=OFF \
     -DBUILD_SHARED=ON \
     -DFaiss_DIR=${PWD}/../faiss/build/install/share/faiss \
+    -DVPL_INSTALL_ASSETS=OFF \
+    -DVPL_INSTALL_RUNTIME_ASSETS_DIR=${PWD}/assets \
     -DCMAKE_INSTALL_PREFIX=${PWD}/build/install \
     -GNinja
   """,

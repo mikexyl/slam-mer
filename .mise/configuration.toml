@@ -117,6 +117,7 @@ run = [
         -DLOG_ADJUSTMENT:BOOL=ON \
         -DDEPTH_INFERENCE:BOOL=ON \
         -DVISUAL_PLACE_LOCALIZATION:BOOL=ON \
+        -DWITH_ALIKED:BOOL=${SLAM_MER_WITH_ALIKED:-ON} \
         -DCMAKE_INSTALL_PREFIX=./build/install \
         -GNinja
   """,

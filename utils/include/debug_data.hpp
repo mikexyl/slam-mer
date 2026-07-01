@@ -35,6 +35,10 @@ struct ImageDebugData {
   image_t _grayscaleImage;
   /// List of inliers
   point2d_t::vector _inliers;
+  /// List of descriptor matches before PnP filtering
+  point2d_t::vector _prePnPMatches;
+  /// List of descriptor matches rejected by PnP
+  point2d_t::vector _pnpRejectedMatches;
   /// List of all features
   point2d_t::vector _allFeatures;
   /// Frames per second

@@ -32,6 +32,7 @@ namespace slam_mer {
 namespace image_processing {
 
 using FaissIndexType = faiss::gpu::GpuIndexFlatL2;
+static constexpr size_t kFaissGpuTempMemoryBytes = 64ULL * 1024ULL * 1024ULL;
 
 class FaissGpuResourcePool {
 public:
@@ -60,6 +61,7 @@ public:
       if (!_gpu_resources[i]) {
         _gpu_resources[i] =
             std::make_unique<faiss::gpu::StandardGpuResources>();
+        _gpu_resources[i]->setTempMemory(kFaissGpuTempMemoryBytes);
       }
       if (!_gpu_indices[i]) {
         faiss::gpu::GpuIndexFlatConfig config;
